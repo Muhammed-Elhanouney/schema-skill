@@ -69,9 +69,8 @@ Build **one section at a time** using either **Figma MCP** or **Desktop & Mobile
 2. **Copy the Figma frame/node link** for the target section and paste it into the chat.
 3. **Send a short prompt:**
    ```text
-   نفذ السيكشن دا
+   create this section
    ```
-   *(or in English: `create this section`)*
 4. **What the skill does automatically:**
    - Reads the Figma node structure, responsive variants, and **Prototype states** (`Hover`, `Active`, `Click`, `Transitions`).
    - Reads the active theme identity from `theme.json` and CSS tokens from `theme-tokens.css`.
@@ -88,9 +87,8 @@ Build **one section at a time** using either **Figma MCP** or **Desktop & Mobile
    - Place them in `active-designe/` (e.g., `active-designe/<slug>-desktop.svg` and `active-designe/<slug>-mobile.svg` — automatically ignored by Git).
 3. **Send the same short prompt:**
    ```text
-   نفذ السيكشن دا
+   create this section
    ```
-   *(or in English: `create this section`)*
 4. **What the skill does automatically:**
    - Inspects both SVGs thoroughly as **visual layout references only** (never embeds full-section SVGs as `<img>` or raw SVG blobs).
    - Applies the exact same architecture (`theme.json` dynamic naming, `theme-tokens.css`, `use_custom_colors`, Grid/Slider, `{% schema %}`, `ar`/`en` locales, and `keepsuit/liquid` rules).
