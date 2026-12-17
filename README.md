@@ -73,7 +73,7 @@ Build **one section at a time** using either **Figma MCP** or **Desktop & Mobile
 4. **What the skill does automatically:**
    - Reads the Figma node structure, responsive variants, and **Prototype states** (`Hover`, `Active`, `Click`, `Transitions`).
    - Reads the active theme identity from `theme.json` and CSS tokens from `theme-tokens.css`.
-   - Generates `sections/<slug>.liquid`, self-contained `{% schema %}` with standardized Arabic/English labels, `theme.json` discovery entry, and `locales/ar.json` + `locales/en.json` keys.
+   - Generates `sections/<XX>-<section-name>.liquid`, self-contained `{% schema %}` with standardized Arabic/English labels, and `locales/ar.json` + `locales/en.json` keys (without modifying `theme.json`).
    - Verifies the result on `http://localhost:3060` (Desktop & Mobile, `ar` RTL & `en` LTR) and audits all schema fields and console output.
 
 ---
