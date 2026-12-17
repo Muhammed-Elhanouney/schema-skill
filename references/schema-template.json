@@ -6,6 +6,7 @@
   },
   "category": "content",
   "template": "sections/section-slug.liquid",
+  "preview": "",
   "sort_order": 10,
   "reusable": true,
   "page_types": [
