@@ -66,10 +66,11 @@
       "visible_if": "{{ section.settings.section_bg_type == 'image' }}"
     },
     {
-      "type": "video",
+      "type": "url",
       "id": "section_bg_video",
-      "label": "Section Background Video",
-      "label_ar": "فيديو خلفية القسم",
+      "label": "Section Background Video URL",
+      "label_ar": "رابط فيديو خلفية القسم",
+      "default": "",
       "visible_if": "{{ section.settings.section_bg_type == 'video' }}"
     },
     {
@@ -337,7 +338,7 @@
     "section_bg_type": "color",
     "section_bg": "#FFF9DD",
     "section_bg_image": null,
-    "section_bg_video": null,
+    "section_bg_video": "",
     "title_color": "#160803",
     "subtitle_color": "#160803",
     "accent_color": "#D54612",
