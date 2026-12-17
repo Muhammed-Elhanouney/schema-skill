@@ -338,6 +338,13 @@
       "default": 48,
       "min": 0,
       "max": 200
+    },
+    {
+      "type": "checkbox",
+      "id": "debug_mode",
+      "label": "Debug Mode",
+      "label_ar": "وضع التصحيح (Debug)",
+      "default": false
     }
   ],
   "defaults": {
@@ -370,6 +377,7 @@
     "padding_top_mobile": 32,
     "padding_bottom_mobile": 32,
     "section_margin_bottom": 80,
-    "section_margin_bottom_mobile": 48
+    "section_margin_bottom_mobile": 48,
+    "debug_mode": false
   }
 }

@@ -52,6 +52,9 @@ Language switching: append `?locale=en` or `?locale=ar` to any URL.
 - JS is bundled into a single IIFE `assets/js/{slug}.js` and loaded as a plain `<script>` tag (NOT `type="module"`).
 - Always scope DOM IDs and JS state by `section.id` (never by slug alone) so multiple instances of the same section do not collide.
 - Guard initializers with `if (el.dataset.initialized === 'true') return;` (or `if (el.dataset.initialized) return;`).
+- Pass boolean flags like `loop` and `autoplay` via `data-loop` / `data-autoplay` using `{% if section.settings.loop != false %}true{% else %}false{% endif %}` (never `| json`).
+- **Custom Product Card Hydration (`product_picker`):** When a section uses a custom card layout instead of `product-card.liquid`, render the custom skeleton with `data-*-hydrate-product-id="{{ pid }}"` and `data-product-cards-url="{{ api_routes.product_card_html }}"`, batch-fetch `api_routes.product_card_html?ids[]=...&orientation=vertical&actions=view,addToCart,wishlist`, parse product fields (`img`, `url`, `title`, `price`, `description`) and `data-*` action attributes (`quick-view`, `quick-add` with `data-add-to-cart-url`, `wishlist-toggle`), populate the custom DOM, and dispatch `theme-marketplace:dynamic`.
+- **Debug Diagnostics (`debug_mode`):** Wire optional `debug_mode` (`data-debug`) on `<section>` for structured `console.info` logs (`Initialized`, hydration fetch, `Slider goTo`, and `Action clicked`).
 - CSRF token: `document.querySelector('meta[name="csrf-token"]')?.content` or `{{ csrf_token }}` in forms.
 - Dynamic context event fired after auth/cart fetch:
 ```javascript
@@ -73,6 +76,7 @@ window.addEventListener('theme-marketplace:dynamic', function (event) {
 | `\| t`, `\| asset_url`, `\| default`, `\| json`, `\| escape`, `\| split`, `\| join` | `\| raw` (not available / not needed) |
 
 - **Boolean `default` pitfall:** `\| default: true` overrides `false`! Use `{% if section.settings.flag != false %}` instead of `\| default: true`.
+- **Translation fallbacks:** Always pair `translations.*` with locale-aware `\| default:` fallbacks (`ar` / `en`) so raw translation keys never render in `aria-label` or buttons.
 - **No parentheses in `{% if %}`:** `keepsuit/liquid` does not support `(...)` grouping in `{% if %}` conditions; use flat conditions or `elsif`.
 - **Silent errors:** Template syntax/runtime errors produce blank output (logged in `storage/logs/`).
 - **Partials (`{% render %}` only):**
