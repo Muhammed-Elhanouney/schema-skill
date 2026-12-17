@@ -25,28 +25,51 @@
       "default": false
     },
     {
+      "type": "select",
+      "id": "section_bg_type",
+      "label": "Section Background Type",
+      "label_ar": "نوع خلفية القسم",
+      "default": "color",
+      "visible_if": "{{ section.settings.use_custom_colors == true }}",
+      "options": [
+        {
+          "value": "color",
+          "label": "Color",
+          "label_ar": "لون"
+        },
+        {
+          "value": "image",
+          "label": "Image",
+          "label_ar": "صورة"
+        },
+        {
+          "value": "video",
+          "label": "Video",
+          "label_ar": "فيديو"
+        }
+      ]
+    },
+    {
       "type": "color",
       "id": "section_bg",
       "label": "Section Background Color",
       "label_ar": "لون خلفية القسم",
       "default": "#FFF9DD",
-      "visible_if": "{{ section.settings.use_custom_colors == true }}"
+      "visible_if": "{{ section.settings.section_bg_type == 'color' }}"
     },
     {
-      "type": "color",
-      "id": "title_color",
-      "label": "Main Title Color",
-      "label_ar": "لون العنوان الرئيسي",
-      "default": "#160803",
-      "visible_if": "{{ section.settings.use_custom_colors == true }}"
+      "type": "image",
+      "id": "section_bg_image",
+      "label": "Section Background Image",
+      "label_ar": "صورة خلفية القسم",
+      "visible_if": "{{ section.settings.section_bg_type == 'image' }}"
     },
     {
-      "type": "color",
-      "id": "subtitle_color",
-      "label": "Subtitle Color",
-      "label_ar": "لون العنوان الفرعي",
-      "default": "#160803",
-      "visible_if": "{{ section.settings.use_custom_colors == true }}"
+      "type": "video",
+      "id": "section_bg_video",
+      "label": "Section Background Video",
+      "label_ar": "فيديو خلفية القسم",
+      "visible_if": "{{ section.settings.section_bg_type == 'video' }}"
     },
     {
       "type": "color",
@@ -55,6 +78,30 @@
       "label_ar": "لون التمييز الأساسي",
       "default": "#D54612",
       "visible_if": "{{ section.settings.use_custom_colors == true }}"
+    },
+    {
+      "type": "header",
+      "content": "Section Width",
+      "content_ar": "عرض القسم"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section Width",
+      "label_ar": "عرض القسم",
+      "default": "container",
+      "options": [
+        {
+          "value": "container",
+          "label": "Container",
+          "label_ar": "داخل حاوية (Container)"
+        },
+        {
+          "value": "full_width",
+          "label": "Full Width",
+          "label_ar": "عرض كامل (Full Width)"
+        }
+      ]
     },
     {
       "type": "header",
@@ -101,6 +148,14 @@
       "visible_if": "{{ section.settings.show_header == true }}"
     },
     {
+      "type": "color",
+      "id": "title_color",
+      "label": "Main Title Color",
+      "label_ar": "لون العنوان الرئيسي",
+      "default": "#160803",
+      "visible_if": "{{ section.settings.use_custom_colors == true }}"
+    },
+    {
       "type": "text",
       "id": "subheading_ar",
       "label": "Subtitle (Arabic)",
@@ -115,6 +170,14 @@
       "label_ar": "العنوان الفرعي بالإنجليزية",
       "default": "",
       "visible_if": "{{ section.settings.show_header == true }}"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "label_ar": "لون العنوان الفرعي",
+      "default": "#160803",
+      "visible_if": "{{ section.settings.use_custom_colors == true }}"
     },
     {
       "type": "header",
@@ -270,10 +333,14 @@
   ],
   "defaults": {
     "use_custom_colors": false,
+    "section_bg_type": "color",
     "section_bg": "#FFF9DD",
+    "section_bg_image": null,
+    "section_bg_video": null,
     "title_color": "#160803",
     "subtitle_color": "#160803",
     "accent_color": "#D54612",
+    "section_width": "container",
     "show_header": true,
     "eyebrow_ar": "",
     "eyebrow": "",

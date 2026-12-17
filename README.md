@@ -39,8 +39,23 @@ The install script automatically:
 
 ## Usage in Antigravity IDE
 
-Prompt the agent to build **one section at a time**:
+Prompt the agent to build **one section at a time** using either **Figma MCP** or the **`active-designe/` SVG Fallback** (when Figma tokens are exhausted or Figma MCP is unavailable):
+
+### Option 1: Figma + Figma MCP Available
+Use this when Figma MCP is connected and has available tokens:
 
 ```text
-باستخدام مهارة gosharry-section-builder، نفّذ سيكشن <section-slug> فقط من Figma مع مراجعة active-designe/<section-slug>-desktop.svg و active-designe/<section-slug>-mobile.svg وحالات الـ Prototype، واختبر حقول السكيما وراجع النتيجة على http://localhost:3060.
+باستخدام مهارة gosharry-section-builder، نفّذ سيكشن <section-slug> فقط من Figma (عبر Figma MCP) مع مراجعة حالات الـ Prototype، وبناء السيكشن بنفس بنية القالب وتوكنز الألوان، واختبار ومراجعة بيانات وحقول السكيما ({% schema %})، ومراجعة النتيجة على http://localhost:3060 (Desktop و Mobile، عربي RTL وإنجليزي LTR).
 ```
+
+### Option 2: `active-designe/` SVG Fallback (When Figma Tokens Run Out / MCP Unavailable)
+Place `<section-slug>-desktop.svg` and `<section-slug>-mobile.svg` inside `active-designe/` and use this prompt:
+
+```text
+باستخدام مهارة gosharry-section-builder، نفّذ سيكشن <section-slug> فقط بالاعتماد على ملفات الـ SVG في active-designe/<section-slug>-desktop.svg و active-designe/<section-slug>-mobile.svg (بدون استخدام Figma MCP). راجع ملفات الـ SVG بدقة كمرجع بصري للتصميم والتخطيط والمسافات والخطوط، وابنِ السيكشن بنفس الكونسبت ومعايير القالب، ثم راجع النتيجة على http://localhost:3060 وراجع واختبر بيانات وحقول السكيما ({% schema %}) بنفس الطريقة تماماً.
+```
+
+> **Important (SVG Fallback Parity):** Even when working solely from `active-designe/` SVGs without Figma MCP, the agent must:
+> 1. **Inspect the SVGs thoroughly** as visual layout references only (never embed full-section SVGs as `<img>` or raw SVG blobs).
+> 2. **Build with the exact same architecture** (`theme-tokens.css`, `use_custom_colors`, Grid/Slider, bilingual `ar`/`en` locales, and `keepsuit/liquid` rules).
+> 3. **Review & verify** the rendered UI on `http://localhost:3060` (desktop/mobile, RTL/LTR) and **audit all `{% schema %}` fields, `defaults`, `visible_if` rules, and DEB-1091 labels** identically to the Figma MCP flow.
