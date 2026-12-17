@@ -1,11 +1,16 @@
 ---
 name: gosharry-section-builder
-description: Build, convert, or update GoSharry / ThemeMarketplace Liquid sections from Figma MCP, active-designe desktop/mobile SVG references, screenshots, or prompts with self-contained {% schema %}, use_custom_colors fallback tokens, global Product Card settings, Grid/Slider options, bilingual locales, and DEB-1091 Arabic field labels.
+description: Build, convert, or update GoSharry / ThemeMarketplace Liquid storefront sections from designs, screenshots, or prompts with full schema configuration, theme tokens, responsive layouts, and bilingual support.
 ---
 
 # GoSharry Section Builder Skill
 
 Follow this workflow whenever creating, converting, or refactoring a storefront section in a GoSharry / ThemeMarketplace theme.
+
+## Step 0: Quick Update Check (Non-Blocking)
+- Before starting, compare the skill's local `VERSION` (and `.installed-commit`, if present) against the remote repo (`https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/VERSION` or `git ls-remote https://github.com/Muhammed-Elhanouney/skill-shary.git HEAD`).
+- If the check fails (offline/sandboxed), skip silently and continue.
+- If a newer version or commit is available, display a prominent colored callout at the very top of your reply (using `> [!IMPORTANT]`) showing the current vs. latest version and the one-line update command (`irm https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/i.ps1 | iex` on Windows, or `curl -fsSL https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/i.sh | bash` on macOS/Linux), then continue with the user's task.
 
 ## Step 1: Visual & Context Inspection (Before Writing Code)
 1. **Resolve Visual Reference Source (Graceful Fallback when Figma MCP or `active-designe/` is unavailable):**
@@ -16,13 +21,14 @@ Follow this workflow whenever creating, converting, or refactoring a storefront 
    - Treat `active-designe/` SVGs strictly as **visual layout references only** — never embed full-page/section reference SVGs as `<img>` tags or raw SVG blobs in production markup (extract only small decorative icons/badges if appropriate).
 2. **Inspect Theme Foundation & Platform Blueprint:**
    - Read `theme.json`, `layout.liquid`, `assets/css/theme-tokens.css`, `locales/ar.json`, and `locales/en.json` to confirm available CSS variables, global `Product Card` settings, and existing translation keys.
+   - Extract the active theme's identity dynamically from `theme.json` (`name`, `name_ar`, `slug` / prefix) so section display names, CSS/DOM prefixes, and theme-branded option labels always reflect the active theme without hardcoding.
    - Consult `references/platform-blueprint.md` (synced from `https://dev.gosharry.com/developers/docs/themes`) for supported surfaces (`page_types`), `keepsuit/liquid` constraints, global/surface data variables (`shop`, `theme`, `page`, `menus`, `request`, `categories`, `collections`, `api_routes`, `service_catalog`, `contact_form`), `ProductCard` shape, CSS load order, JS lifecycle (`theme-marketplace:dynamic`), and all 23 schema setting types.
 
 ## Step 2: Plan & Confirm Structure
 Before generating code, outline:
 - Target file `sections/<slug>.liquid` (using the active theme's naming prefix, never a stale hardcoded theme name).
 - Desktop vs. mobile layout structure (`grid` / `slider`, responsive breakpoints, `dir="rtl"` / `dir="ltr"` mirroring).
-- `{% schema %}` metadata (`slug`, `name`, `category`, `page_types`, `reusable`, `settings`, `defaults`).
+- `{% schema %}` metadata (`slug`, `name` using the active theme name from `theme.json` where applicable, `category`, `page_types`, `reusable`, `settings`, `defaults`).
 - Any new keys required in both `locales/ar.json` and `locales/en.json`.
 
 ## Step 3: Build Markup & CSS (`sections/<slug>.liquid`)
