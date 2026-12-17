@@ -256,6 +256,14 @@
     },
     {
       "type": "checkbox",
+      "id": "loop",
+      "label": "Infinite Loop",
+      "label_ar": "تكرار لا نهائي للشرائح",
+      "default": true,
+      "visible_if": "{{ section.settings.layout_mode == 'slider' }}"
+    },
+    {
+      "type": "checkbox",
       "id": "autoplay",
       "label": "Autoplay Slides",
       "label_ar": "تشغيل الشرائح تلقائيًا",
@@ -354,6 +362,7 @@
     "columns_mobile": "1.25",
     "show_arrows": true,
     "show_dots": false,
+    "loop": true,
     "autoplay": false,
     "autoplay_speed": 4000,
     "padding_top_desktop": 64,
