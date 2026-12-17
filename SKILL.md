@@ -1,0 +1,65 @@
+---
+name: gosharry-section-builder
+description: Build, convert, or update GoSharry / ThemeMarketplace Liquid sections from Figma MCP, active-designe desktop/mobile SVG references, screenshots, or prompts with self-contained {% schema %}, use_custom_colors fallback tokens, global Product Card settings, Grid/Slider options, bilingual locales, and DEB-1091 Arabic field labels.
+---
+
+# GoSharry Section Builder Skill
+
+Follow this workflow whenever creating, converting, or refactoring a storefront section in a GoSharry / ThemeMarketplace theme.
+
+## Step 1: Visual & Context Inspection (Before Writing Code)
+1. **Resolve Visual Reference Source (Graceful Fallback when Figma MCP or `active-designe/` is unavailable):**
+   - Check available visual sources in priority order without blocking execution if any source is missing:
+     1. **Figma MCP:** If Figma MCP is connected and a frame/node is provided, inspect its node structure, responsive variants, spacing, and interactive prototype states (`Hover`, `Active`, `Click`, `Transitions`).
+     2. **`active-designe/` SVG references:** Look for `active-designe/<slug>-desktop.svg` and `active-designe/<slug>-mobile.svg` (or matching section SVGs in `active-designe/`) to verify desktop vs. mobile layout, column stacking, spacing, typography hierarchy, and RTL/LTR behavior. If the `active-designe/` directory does not exist yet or has no files for `<slug>`, do not block or fail—continue to the fallback source.
+     3. **Fallback / Manual Context:** When neither Figma MCP nor matching `active-designe/*.svg` files are available, build from any attached screenshots/images, explicit layout/spacing/RTL instructions in the user prompt, or existing reference sections in the theme, and note clearly which visual details can be refined once Figma or SVG assets are added.
+   - Treat `active-designe/` SVGs strictly as **visual layout references only** — never embed full-page/section reference SVGs as `<img>` tags or raw SVG blobs in production markup (extract only small decorative icons/badges if appropriate).
+2. **Inspect Theme Foundation & Platform Blueprint:**
+   - Read `theme.json`, `layout.liquid`, `assets/css/theme-tokens.css`, `locales/ar.json`, and `locales/en.json` to confirm available CSS variables, global `Product Card` settings, and existing translation keys.
+   - Consult `references/platform-blueprint.md` (synced from `https://dev.gosharry.com/developers/docs/themes`) for supported surfaces (`page_types`), `keepsuit/liquid` constraints, global/surface data variables (`shop`, `theme`, `page`, `menus`, `request`, `categories`, `collections`, `api_routes`, `service_catalog`, `contact_form`), `ProductCard` shape, CSS load order, JS lifecycle (`theme-marketplace:dynamic`), and all 23 schema setting types.
+
+## Step 2: Plan & Confirm Structure
+Before generating code, outline:
+- Target file `sections/<slug>.liquid` (using the active theme's naming prefix, never a stale hardcoded theme name).
+- Desktop vs. mobile layout structure (`grid` / `slider`, responsive breakpoints, `dir="rtl"` / `dir="ltr"` mirroring).
+- `{% schema %}` metadata (`slug`, `name`, `category`, `page_types`, `reusable`, `settings`, `defaults`).
+- Any new keys required in both `locales/ar.json` and `locales/en.json`.
+
+## Step 3: Build Markup & CSS (`sections/<slug>.liquid`)
+0. **Platform Engine (`keepsuit/liquid`) & Instance Scoping:**
+   - Use `{% render 'partial-name' %}` only (never `{% section %}` or `{% include %}` — both throw `SyntaxException`), and never use `| raw`.
+   - Never use `| default: true` on boolean settings (it overrides `false`); use `{% if section.settings.flag != false %}`.
+   - Do **not** use parentheses `(...)` inside Liquid `{% if %}` expressions.
+   - Scope every section DOM ID, CSS selector (`#<prefix>-<slug>-{{ section_id }}`), and JS initializer by `section.id` (never by slug alone) so multiple instances on one page never collide.
+   - Pass `api_routes.*` URLs through `data-*` attributes instead of hardcoding API paths, and listen to `theme-marketplace:dynamic` for live auth/cart updates.
+1. **Color Binding (`use_custom_colors`):**
+   - Bind section CSS custom properties at the root `<section>` element:
+     - When `section.settings.use_custom_colors == true`: use the section's custom color settings with fallbacks to official theme variables.
+     - When `section.settings.use_custom_colors == false`: bind directly to `layout.liquid` / `theme-tokens.css` variables (`var(--color-primary)`, `var(--color-secondary)`, `var(--color-discrimination)`, `var(--text-color)`, `var(--text-color-secondary)`, `var(--color-background)`, `var(--color-background-subtle)`, `var(--color-background-card)`).
+2. **Global `Product Card` Compliance (If Section Renders Products):**
+   - Reuse `product-card.liquid` and `product-card.css` conventions.
+   - Honor global `theme.json` Product Card settings (`product_image_fit`, `product_card_bg_style`, `show_quick_view`, `show_quick_add`, `show_wishlist`, `show_compare`) in both Liquid and JS hydration (`product-card.js`, `product-grid.js`).
+   - Wire actions using standard `data-gl-action` attributes (`quick-add`, `wishlist-toggle`, `compare-toggle`, `quick-view`).
+3. **Grid & Slider Support (If Section Renders Item Collections):**
+   - Support switching between `grid` and `slider` layouts.
+   - Apply `columns_desktop`, `columns_tablet`, and `columns_mobile` (including fractional mobile peek values like `1.25`, `1.5`).
+   - Support `show_arrows`, `autoplay`, and `autoplay_speed` with full RTL/LTR support.
+   - Guard JS initializers with dataset flags (`if (el.dataset.initialized === 'true') return;`).
+4. **Bilingual Content & Locales:**
+   - Render bilingual schema fields using `{% if shop.locale == 'ar' %}{{ section.settings.heading_ar }}{% else %}{{ section.settings.heading }}{% endif %}`.
+   - Use `| t` for UI labels/buttons and add any new keys to **both** `locales/ar.json` and `locales/en.json`.
+5. **Service-Filtered Team & Portfolio Sections (`ServiceCatalog` Pattern):**
+   - Use `service_picker` / `team_picker` / `portfolio_picker` with single-expression `visible_if`, lazy-fetch service/portfolio details with `sessionStorage` caching (5-minute TTL), and render a theme-token skeleton while loading uncached data.
+   - For horizontally scrollable filter pills, use `display: flex; flex-wrap: nowrap; justify-content: flex-start; width: max-content; max-width: 100%; margin-inline: auto; overflow-x: auto; scrollbar-width: none;`.
+
+## Step 4: Write Self-Contained `{% schema %}` Inside the Section File
+- Place `{% schema %} ... {% endschema %}` at the bottom of `sections/<slug>.liquid` (keep `header` and `footer` in `theme.json`, and add the lightweight discovery entry in `theme.json.sections[]` for `php artisan theme:sync {slug}`).
+- Follow `references/schema-template.json`, `references/labels-glossary.md`, and `references/platform-blueprint.md`:
+  - `use_custom_colors` must be the **first** field in the Colors group, and all color fields must use `"visible_if": "{{ section.settings.use_custom_colors == true }}"`.
+  - Keep `visible_if` as a single `checkbox` or `select` condition (`A op B`; compound `AND`/`OR`, Liquid filters, and nested `visible_if` inside `repeater` are not supported).
+  - Never set `"default"` on `image` fields, and never store `0` or `""` as empty `product` / `category` picker values (use `null` for single, `[]` for multiple).
+  - Every non-`header` setting `id` must appear in `defaults`.
+
+## Step 5: Verify in Local Preview & Test Schema Fields
+- Verify the section renders cleanly at `http://localhost:3060` across desktop and mobile viewports, in both `ar` (RTL) and `en` (LTR), with zero console errors.
+- Test all schema settings (`use_custom_colors` `false`/`true`, `visible_if` conditions, `select` options, `number`/`range` bounds, and `defaults` parity).

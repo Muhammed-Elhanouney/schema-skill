@@ -1,0 +1,299 @@
+{
+  "slug": "section-slug",
+  "name": {
+    "en": "Section Name",
+    "ar": "اسم القسم"
+  },
+  "category": "content",
+  "template": "sections/section-slug.liquid",
+  "sort_order": 10,
+  "reusable": true,
+  "page_types": [
+    "home"
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors",
+      "content_ar": "الألوان"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_colors",
+      "label": "Use Custom Colors",
+      "label_ar": "استخدام ألوان مخصصة",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section Background Color",
+      "label_ar": "لون خلفية القسم",
+      "default": "#FFF9DD",
+      "visible_if": "{{ section.settings.use_custom_colors == true }}"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Main Title Color",
+      "label_ar": "لون العنوان الرئيسي",
+      "default": "#160803",
+      "visible_if": "{{ section.settings.use_custom_colors == true }}"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "label_ar": "لون العنوان الفرعي",
+      "default": "#160803",
+      "visible_if": "{{ section.settings.use_custom_colors == true }}"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Primary Accent Color",
+      "label_ar": "لون التمييز الأساسي",
+      "default": "#D54612",
+      "visible_if": "{{ section.settings.use_custom_colors == true }}"
+    },
+    {
+      "type": "header",
+      "content": "Section Header & Content",
+      "content_ar": "عناوين القسم والمحتوى"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show Section Titles",
+      "label_ar": "إظهار عناوين القسم",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_ar",
+      "label": "Promotional Title (Arabic)",
+      "label_ar": "العنوان الترويجي بالعربية",
+      "default": "",
+      "visible_if": "{{ section.settings.show_header == true }}"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Promotional Title (English)",
+      "label_ar": "العنوان الترويجي بالإنجليزية",
+      "default": "",
+      "visible_if": "{{ section.settings.show_header == true }}"
+    },
+    {
+      "type": "text",
+      "id": "heading_ar",
+      "label": "Main Title (Arabic)",
+      "label_ar": "العنوان الرئيسي بالعربية",
+      "default": "العنوان الرئيسي",
+      "visible_if": "{{ section.settings.show_header == true }}"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Title (English)",
+      "label_ar": "العنوان الرئيسي بالإنجليزية",
+      "default": "Main Title",
+      "visible_if": "{{ section.settings.show_header == true }}"
+    },
+    {
+      "type": "text",
+      "id": "subheading_ar",
+      "label": "Subtitle (Arabic)",
+      "label_ar": "العنوان الفرعي بالعربية",
+      "default": "",
+      "visible_if": "{{ section.settings.show_header == true }}"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subtitle (English)",
+      "label_ar": "العنوان الفرعي بالإنجليزية",
+      "default": "",
+      "visible_if": "{{ section.settings.show_header == true }}"
+    },
+    {
+      "type": "header",
+      "content": "Layout (Grid & Slider)",
+      "content_ar": "التخطيط (الشبكة والمنزلق)"
+    },
+    {
+      "type": "select",
+      "id": "layout_mode",
+      "label": "Display Mode",
+      "label_ar": "نمط العرض",
+      "default": "grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid",
+          "label_ar": "شبكة (Grid)"
+        },
+        {
+          "value": "slider",
+          "label": "Slider",
+          "label_ar": "منزلق (Slider)"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns – Desktop",
+      "label_ar": "عدد الأعمدة – شاشة كبيرة",
+      "default": "4",
+      "options": [
+        { "value": "2", "label": "2 Columns", "label_ar": "عمودان" },
+        { "value": "3", "label": "3 Columns", "label_ar": "3 أعمدة" },
+        { "value": "4", "label": "4 Columns", "label_ar": "4 أعمدة" },
+        { "value": "5", "label": "5 Columns", "label_ar": "5 أعمدة" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "columns_tablet",
+      "label": "Columns – Tablet",
+      "label_ar": "عدد الأعمدة – تابلت",
+      "default": "2",
+      "options": [
+        { "value": "2", "label": "2 Columns", "label_ar": "عمودان" },
+        { "value": "3", "label": "3 Columns", "label_ar": "3 أعمدة" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns – Mobile",
+      "label_ar": "عدد الأعمدة – جوال",
+      "default": "1.25",
+      "options": [
+        { "value": "1", "label": "1 Column", "label_ar": "عمود واحد" },
+        { "value": "1.25", "label": "1.25 Columns (Peek)", "label_ar": "1.25 عمود" },
+        { "value": "1.5", "label": "1.5 Columns", "label_ar": "1.5 عمود" },
+        { "value": "2", "label": "2 Columns", "label_ar": "عمودان" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Navigation Arrows",
+      "label_ar": "إظهار أسهم التنقل",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show Navigation Dots",
+      "label_ar": "إظهار نقاط التنقل",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay Slides",
+      "label_ar": "تشغيل الشرائح تلقائيًا",
+      "default": false
+    },
+    {
+      "type": "number",
+      "id": "autoplay_speed",
+      "label": "Slide Duration (ms)",
+      "label_ar": "مدة عرض الشريحة (بالمللي ثانية)",
+      "default": 4000,
+      "min": 1000,
+      "max": 12000,
+      "visible_if": "{{ section.settings.autoplay == true }}"
+    },
+    {
+      "type": "header",
+      "content": "Spacing",
+      "content_ar": "المسافات"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_desktop",
+      "label": "Top Content Spacing – Desktop (px)",
+      "label_ar": "المسافة أعلى المحتوى – شاشة كبيرة (بكسل)",
+      "default": 64,
+      "min": 0,
+      "max": 200
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_desktop",
+      "label": "Bottom Content Spacing – Desktop (px)",
+      "label_ar": "المسافة أسفل المحتوى – شاشة كبيرة (بكسل)",
+      "default": 64,
+      "min": 0,
+      "max": 200
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Top Content Spacing – Mobile (px)",
+      "label_ar": "المسافة أعلى المحتوى – جوال (بكسل)",
+      "default": 32,
+      "min": 0,
+      "max": 150
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom Content Spacing – Mobile (px)",
+      "label_ar": "المسافة أسفل المحتوى – جوال (بكسل)",
+      "default": 32,
+      "min": 0,
+      "max": 150
+    },
+    {
+      "type": "number",
+      "id": "section_margin_bottom",
+      "label": "Bottom Section Spacing – Desktop (px)",
+      "label_ar": "المسافة أسفل القسم – شاشة كبيرة (بكسل)",
+      "default": 80,
+      "min": 0,
+      "max": 200
+    },
+    {
+      "type": "number",
+      "id": "section_margin_bottom_mobile",
+      "label": "Bottom Section Spacing – Mobile (px)",
+      "label_ar": "المسافة أسفل القسم – جوال (بكسل)",
+      "default": 48,
+      "min": 0,
+      "max": 200
+    }
+  ],
+  "defaults": {
+    "use_custom_colors": false,
+    "section_bg": "#FFF9DD",
+    "title_color": "#160803",
+    "subtitle_color": "#160803",
+    "accent_color": "#D54612",
+    "show_header": true,
+    "eyebrow_ar": "",
+    "eyebrow": "",
+    "heading_ar": "العنوان الرئيسي",
+    "heading": "Main Title",
+    "subheading_ar": "",
+    "subheading": "",
+    "layout_mode": "grid",
+    "columns_desktop": "4",
+    "columns_tablet": "2",
+    "columns_mobile": "1.25",
+    "show_arrows": true,
+    "show_dots": false,
+    "autoplay": false,
+    "autoplay_speed": 4000,
+    "padding_top_desktop": 64,
+    "padding_bottom_desktop": 64,
+    "padding_top_mobile": 32,
+    "padding_bottom_mobile": 32,
+    "section_margin_bottom": 80,
+    "section_margin_bottom_mobile": 48
+  }
+}
