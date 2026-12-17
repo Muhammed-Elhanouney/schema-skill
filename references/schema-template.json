@@ -26,6 +26,19 @@
       "default": false
     },
     {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Primary Accent Color",
+      "label_ar": "لون التمييز الأساسي",
+      "default": "#D54612",
+      "visible_if": "{{ section.settings.use_custom_colors == true }}"
+    },
+    {
+      "type": "header",
+      "content": "Section Background",
+      "content_ar": "خلفية القسم"
+    },
+    {
       "type": "select",
       "id": "section_bg_type",
       "label": "Section Background Type",
@@ -71,14 +84,6 @@
       "label_ar": "رابط فيديو خلفية القسم",
       "default": "",
       "visible_if": "{{ section.settings.section_bg_type == 'video' }}"
-    },
-    {
-      "type": "color",
-      "id": "accent_color",
-      "label": "Primary Accent Color",
-      "label_ar": "لون التمييز الأساسي",
-      "default": "#D54612",
-      "visible_if": "{{ section.settings.use_custom_colors == true }}"
     },
     {
       "type": "header",
