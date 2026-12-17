@@ -5,8 +5,12 @@ Always use these standardized Arabic labels (`label_ar` / `content_ar`), option 
 ## 0. Dynamic Theme Naming (From `theme.json`)
 - **Never hardcode a theme name** (such as `ريترو` / `retro`) in section titles, CSS prefixes, or field/option labels.
 - Always read the active theme's identity dynamically from `theme.json` in the project root (e.g., `name`, `name_ar`, `slug`, or `prefix`):
-  - **File Name & `schema.slug`:** Always start with `<theme_prefix>-` (e.g., `sections/<theme_prefix>-<section-name>.liquid` and `"slug": "<theme_prefix>-<section-name>"`).
-  - **Section Display Name (`schema.name.ar` / `schema.name.en`):** **Strictly forbidden to invent random or ad-hoc section names.** Always match an existing section name in `theme.json.sections[]` or pick the exact standardized name from **Section 0.1** below combined with `<theme_name_ar>` / `<theme_name>` from `theme.json` (e.g., `بانر الواجهة الرئيسي - <theme_name_ar>`). If a section type is not listed, ask the user before naming it.
+  - **2-Letter Uppercase Prefix (`<XX>-`) for File Name & `schema.slug`:** Never use the full theme name as the prefix. Derive a **2-letter UPPERCASE code** from the active theme name/slug in `theme.json`:
+    - **2+ words** (e.g. `Sharry Theme` / `sharry-theme`): take the **1st letter of word 1 + 1st letter of word 2**, uppercase (e.g., `ST-faq`, `sections/ST-faq.liquid`).
+    - **1 word** (e.g. `retro`, `sharry`): take a **2-letter uppercase code** from the word (e.g., `retro` → `RT-faq`, `sharry` → `SH-faq`).
+  - **Section Display Name (`schema.name.ar` / `schema.name.en`):** **Strictly forbidden to invent random or ad-hoc section names.** Always match an existing section name in `theme.json.sections[]` or pick the exact standardized name from **Section 0.1** below combined with the active theme name:
+    - In **`"en"`**: keep the English theme name (e.g. `"FAQ - SharryTheme"`).
+    - In **`"ar"`**: **always translate/transliterate the theme name into Arabic** (use `name_ar` from `theme.json` if present, otherwise translate it cleanly, e.g. `SharryTheme` → `شاري ثيم`, `Retro` → `ريترو`) so `"ar"` is **100% Arabic** (e.g. `"الأسئلة الشائعة - شاري ثيم"`, never `"الأسئلة الشائعة - SharryTheme"`).
   - **Theme-Specific Decorative Option:** e.g., `زخرفة <theme_name_ar> (SVG).` (instead of hardcoding `زخرفة ريترو (SVG).` or `الأصلي ريترو SVG / Built-in Retro SVG`).
   - **CSS / DOM Prefix:** derive from the active theme's `slug`/prefix in `theme.json`.
 
