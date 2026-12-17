@@ -26,14 +26,6 @@
       "default": false
     },
     {
-      "type": "color",
-      "id": "accent_color",
-      "label": "Primary Accent Color",
-      "label_ar": "لون التمييز الأساسي",
-      "default": "#D54612",
-      "visible_if": "{{ section.settings.use_custom_colors == true }}"
-    },
-    {
       "type": "header",
       "content": "Section Background",
       "content_ar": "خلفية القسم"
@@ -251,21 +243,24 @@
       "id": "show_arrows",
       "label": "Show Navigation Arrows",
       "label_ar": "إظهار أسهم التنقل",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.layout_mode == 'slider' }}"
     },
     {
       "type": "checkbox",
       "id": "show_dots",
       "label": "Show Navigation Dots",
       "label_ar": "إظهار نقاط التنقل",
-      "default": false
+      "default": false,
+      "visible_if": "{{ section.settings.layout_mode == 'slider' }}"
     },
     {
       "type": "checkbox",
       "id": "autoplay",
       "label": "Autoplay Slides",
       "label_ar": "تشغيل الشرائح تلقائيًا",
-      "default": false
+      "default": false,
+      "visible_if": "{{ section.settings.layout_mode == 'slider' }}"
     },
     {
       "type": "number",
@@ -345,7 +340,6 @@
     "section_bg_video": "",
     "title_color": "#160803",
     "subtitle_color": "#160803",
-    "accent_color": "#D54612",
     "section_width": "container",
     "show_header": true,
     "eyebrow_ar": "",
