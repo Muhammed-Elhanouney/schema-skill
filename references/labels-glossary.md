@@ -79,6 +79,8 @@ Always use these standardized section names (combined with `<theme_name_ar>` / `
 - **Product Card Actions:** `إجراءات بطاقة المنتج`
 - **Show Subcategories:** `إظهار التصنيفات الفرعية في صفحات التصنيفات الرئيسية`
 - **Show Page Banner:** `إظهار بنر الصفحة`
+- **Data Source (`data_source`):** `مصدر البيانات`
+  - Options: `إدخال يدوي` (`manual`) | `الاختيار من الكتالوج` (`<picker_type>`)
 
 ## 6. Colors & Alignment
 - **Use Custom Colors:** `استخدام ألوان مخصصة`
