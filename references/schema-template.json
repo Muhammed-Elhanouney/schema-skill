@@ -31,7 +31,6 @@
       "label": "Section Background Type",
       "label_ar": "نوع خلفية القسم",
       "default": "color",
-      "visible_if": "{{ section.settings.use_custom_colors == true }}",
       "options": [
         {
           "value": "color",
