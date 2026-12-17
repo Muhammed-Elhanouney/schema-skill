@@ -5,9 +5,28 @@ Always use these standardized Arabic labels (`label_ar` / `content_ar`), option 
 ## 0. Dynamic Theme Naming (From `theme.json`)
 - **Never hardcode a theme name** (such as `ريترو` / `retro`) in section titles, CSS prefixes, or field/option labels.
 - Always read the active theme's identity dynamically from `theme.json` in the project root (e.g., `name`, `name_ar`, `slug`, or `prefix`):
-  - **Section Display Name (`schema.name.ar`):** e.g., `بانر الواجهة الرئيسي - <theme_name_ar>` (instead of hardcoding `بانر الواجهة الرئيسي - ريترو`).
+  - **File Name & `schema.slug`:** Always start with `<theme_prefix>-` (e.g., `sections/<theme_prefix>-<section-name>.liquid` and `"slug": "<theme_prefix>-<section-name>"`).
+  - **Section Display Name (`schema.name.ar` / `schema.name.en`):** **Strictly forbidden to invent random or ad-hoc section names.** Always match an existing section name in `theme.json.sections[]` or pick the exact standardized name from **Section 0.1** below combined with `<theme_name_ar>` / `<theme_name>` from `theme.json` (e.g., `بانر الواجهة الرئيسي - <theme_name_ar>`). If a section type is not listed, ask the user before naming it.
   - **Theme-Specific Decorative Option:** e.g., `زخرفة <theme_name_ar> (SVG).` (instead of hardcoding `زخرفة ريترو (SVG).` or `الأصلي ريترو SVG / Built-in Retro SVG`).
   - **CSS / DOM Prefix:** derive from the active theme's `slug`/prefix in `theme.json`.
+
+### 0.1 Standard Section Names (`schema.name`)
+Always use these standardized section names (combined with `<theme_name_ar>` / `<theme_name>` from `theme.json`) instead of inventing new phrasing:
+- **Hero Banner:** `بانر الواجهة الرئيسي - <theme_name_ar>` | `Hero Banner - <theme_name>`
+- **Featured Products:** `المنتجات المميزة - <theme_name_ar>` | `Featured Products - <theme_name>`
+- **Latest Products:** `أحدث المنتجات - <theme_name_ar>` | `Latest Products - <theme_name>`
+- **Categories:** `التصنيفات - <theme_name_ar>` | `Categories - <theme_name>`
+- **Banner / Promo Banner:** `بانر ترويجي - <theme_name_ar>` | `Promo Banner - <theme_name>`
+- **Image with Text / About:** `صورة مع نص - <theme_name_ar>` | `Image with Text - <theme_name>`
+- **Services:** `الخدمات - <theme_name_ar>` | `Services - <theme_name>`
+- **Team Members:** `فريق العمل - <theme_name_ar>` | `Team Members - <theme_name>`
+- **Portfolio / Projects:** `معرض الأعمال - <theme_name_ar>` | `Portfolio - <theme_name>`
+- **Testimonials / Reviews:** `آراء العملاء - <theme_name_ar>` | `Testimonials - <theme_name>`
+- **Brands / Partners:** `العلامات التجارية - <theme_name_ar>` | `Brands - <theme_name>`
+- **FAQ:** `الأسئلة الشائعة - <theme_name_ar>` | `FAQ - <theme_name>`
+- **Features / Why Us:** `المميزات - <theme_name_ar>` | `Features - <theme_name>`
+- **Newsletter:** `النشرة البريدية - <theme_name_ar>` | `Newsletter - <theme_name>`
+- **Contact Us:** `تواصل معنا - <theme_name_ar>` | `Contact Us - <theme_name>`
 
 ## 1. Titles & Text
 - **Promotional / Eyebrow Title:** `العنوان الترويجي بالعربية` | `العنوان الترويجي بالإنجليزية`

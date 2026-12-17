@@ -26,9 +26,9 @@ Follow this workflow whenever creating, converting, or refactoring a storefront 
 
 ## Step 2: Plan & Confirm Structure
 Before generating code, outline:
-- Target file `sections/<slug>.liquid` (using the active theme's naming prefix, never a stale hardcoded theme name).
+- Target file `sections/<theme_prefix>-<section-name>.liquid` and schema `"slug": "<theme_prefix>-<section-name>"` — the active theme's slug/prefix from `theme.json` **must always be at the start** of both the filename and `slug` (e.g., if `theme.json` has `"slug": "retro"`, use `sections/retro-hero-banner.liquid` and `"slug": "retro-hero-banner"`, never `sections/hero-banner.liquid` without the theme prefix).
 - Desktop vs. mobile layout structure (`grid` / `slider`, responsive breakpoints, `dir="rtl"` / `dir="ltr"` mirroring).
-- `{% schema %}` metadata (`slug`, `name` using the active theme name from `theme.json` where applicable, `category`, `page_types`, `reusable`, `settings`, `defaults`).
+- `{% schema %}` metadata (`slug`, `name` strictly matched from `theme.json.sections[]` or `references/labels-glossary.md` combined with the active theme name from `theme.json` — **never invent random names**; if unlisted, ask the user, `category`, `preview`: `""`, `page_types`, `reusable`, `settings`, `defaults`).
 - Any new keys required in both `locales/ar.json` and `locales/en.json`.
 
 ## Step 3: Build Markup & CSS (`sections/<slug>.liquid`)
@@ -59,9 +59,9 @@ Before generating code, outline:
    - For horizontally scrollable filter pills, use `display: flex; flex-wrap: nowrap; justify-content: flex-start; width: max-content; max-width: 100%; margin-inline: auto; overflow-x: auto; scrollbar-width: none;`.
 
 ## Step 4: Write Self-Contained `{% schema %}` Inside the Section File
-- Place `{% schema %} ... {% endschema %}` at the bottom of `sections/<slug>.liquid` (keep `header` and `footer` in `theme.json`, and add the lightweight discovery entry in `theme.json.sections[]` for `php artisan theme:sync {slug}`).
+- Place `{% schema %} ... {% endschema %}` at the bottom of `sections/<theme_prefix>-<section-name>.liquid` (keep `header` and `footer` in `theme.json`, and add the lightweight discovery entry in `theme.json.sections[]` for `php artisan theme:sync {slug}`). Ensure `"slug"` starts with `<theme_prefix>-` from `theme.json`, `"name.en"` / `"name.ar"` strictly follow the standardized section names in `references/labels-glossary.md` combined with the active theme name from `theme.json` (never invent ad-hoc names), and `"preview": ""` is included in the schema metadata.
 - Follow `references/schema-template.json`, `references/labels-glossary.md`, and `references/platform-blueprint.md`:
-  - `use_custom_colors` must be the **first** field in the Colors group, and all color fields must use `"visible_if": "{{ section.settings.use_custom_colors == true }}"`.
+  - `use_custom_colors` must be the **first** field in the top `Colors` group (alongside section-level background/accent settings only), while every **element-specific color field** (e.g., `title_color`, `subtitle_color`, `button_bg_color`, `button_text_color`, `card_bg_color`, `icon_color`) **must be placed directly under its own corresponding field/group** (never dump all color fields together in the `Colors` group), and every color field must use `"visible_if": "{{ section.settings.use_custom_colors == true }}"`.
   - Keep `visible_if` as a single `checkbox` or `select` condition (`A op B`; compound `AND`/`OR`, Liquid filters, and nested `visible_if` inside `repeater` are not supported).
   - Never set `"default"` on `image` fields, and never store `0` or `""` as empty `product` / `category` picker values (use `null` for single, `[]` for multiple).
   - Every non-`header` setting `id` must appear in `defaults`.
@@ -69,5 +69,5 @@ Before generating code, outline:
 ## Step 5: Mandatory Review & Verification Gate
 Even when triggered by a short prompt (e.g., `"نفذ السيكشن دا"` or `"create this section"`), **never skip** this final audit:
 1. **Local Preview & Visual Parity (`http://localhost:3060`):** Verify the rendered section across Desktop and Mobile viewports, in both `ar` (RTL) and `en` (LTR), matching the reference design/SVGs with zero console or runtime errors.
-2. **Schema & Labels Audit:** Confirm valid `{% schema %}` JSON, `theme.json.sections[]` discovery entry, dynamic theme naming from `theme.json` (no hardcoded theme names), `defaults` parity for every non-`header` setting `id`, `use_custom_colors` first in Colors, valid single-expression `visible_if` rules, `select` options, `number`/`range` bounds, and standardized Arabic labels/hints from `references/labels-glossary.md`.
+2. **Schema & Labels Audit:** Confirm valid `{% schema %}` JSON, **file name & `slug` starting with `<theme_prefix>-` from `theme.json`**, `theme.json.sections[]` discovery entry, **standardized section names (`name.en` / `name.ar`) combined with the active theme name from `theme.json`**, `defaults` parity for every non-`header` setting `id`, `use_custom_colors` first in Colors, **element-specific colors placed directly under their own fields**, valid single-expression `visible_if` rules, `select` options, `number`/`range` bounds, and standardized Arabic labels/hints from `references/labels-glossary.md`.
 3. **Liquid Engine & Locales Audit:** Confirm `keepsuit/liquid` compliance (no `{% section %}`, `{% include %}`, `| raw`, `| default: true`, or parentheses in `{% if %}`), `section.id` scoping, and matching keys in both `locales/ar.json` and `locales/en.json`.
