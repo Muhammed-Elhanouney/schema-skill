@@ -56,7 +56,7 @@ try {
         Set-Content -Path (Join-Path $TargetDir ".installed-commit") -Value $InstalledCommit.Trim()
     }
 
-    if ($TargetDir -like ".agent/*" -or $TargetDir -like ".agent\*") {
+    if (-not [System.IO.Path]::IsPathRooted($TargetDir)) {
         if (-not (Test-Path "active-designe")) {
             New-Item -ItemType Directory -Force -Path "active-designe" | Out-Null
             New-Item -ItemType File -Force -Path "active-designe/.gitkeep" | Out-Null

@@ -4,7 +4,7 @@ set -euo pipefail
 # Install or update gosharry-section-builder into any project or global skills directory
 # Usage:
 #   ./install.sh                                          # installs to .agent/skills/gosharry-section-builder
-#   ./install.sh ~/.gemini/antigravity/skills/gosharry-section-builder  # installs globally
+#   ./install.sh ~/.agents/skills/gosharry-section-builder  # installs globally
 
 REPO_URL="${GOSHARRY_SKILL_REPO:-https://github.com/Muhammed-Elhanouney/skill-shary.git}"
 TARGET_DIR="${1:-.agent/skills/gosharry-section-builder}"
@@ -63,7 +63,7 @@ if [ -n "$INSTALLED_COMMIT" ]; then
 fi
 
 # Ensure active-designe folder exists for local SVG references while ignoring SVG files in Git
-if [[ "$TARGET_DIR" == .agent/* ]]; then
+if [[ "$TARGET_DIR" != /* && "$TARGET_DIR" != ~* ]]; then
   if [ ! -d "active-designe" ]; then
     mkdir -p "active-designe"
     touch "active-designe/.gitkeep"

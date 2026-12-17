@@ -38,26 +38,25 @@ skill-shary/
 
 ## ⚡ One-Command Install & Update
 
-Run inside any theme project root — **no manual cloning needed**:
+Run inside any theme project root — **zero prompts, no manual cloning**:
 
 | Platform | Command |
 | :--- | :--- |
 | 🪟 **Windows (PowerShell)** | `irm https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/i.ps1 \| iex` |
 | 🍎 **macOS / Linux** | `curl -fsSL https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/i.sh \| bash` |
-| 🚀 **Shortest (`skills` CLI)** | `npx skills add Muhammed-Elhanouney/skill-shary` |
 
 > [!NOTE]
-> **What the installer does automatically:**
-> 1. Pulls the latest version into `.agent/skills/gosharry-section-builder` and saves `.installed-commit`.
-> 2. Creates `active-designe/` if missing.
-> 3. Adds `active-designe/*.svg` and `active-designe/**/*.svg` to `.gitignore` so heavy SVG references are never pushed to Git.
+> **What the installer does automatically (without asking any questions):**
+> 1. Installs/updates the skill into `.agent/skills/gosharry-section-builder` and saves `.installed-commit`.
+> 2. Creates the `active-designe/` folder (with `.gitkeep`) for storing heavy Desktop/Mobile `.svg` design files.
+> 3. Adds `active-designe/*.svg` and `active-designe/**/*.svg` to `.gitignore` so heavy SVG files are never pushed to Git.
 
 > [!TIP]
 > **Automatic Update Notifications:** Whenever a newer version or commit is pushed to `VERSION` / `main`, the skill checks quietly at the start of a session and notifies users with the one-line update command.
 
 ---
 
-## 🛠️ Usage in Antigravity IDE
+## 🛠️ Usage (Any AI Model / Any IDE)
 
 Build **one section at a time** using either **Figma MCP** or **Desktop & Mobile SVGs**. In both cases, you only need a short prompt — the skill triggers automatically and runs the full build + review workflow.
 
