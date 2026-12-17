@@ -1,6 +1,6 @@
 ---
 name: gosharry-section-builder
-description: Build, convert, or update GoSharry / ThemeMarketplace Liquid storefront sections from Figma, desktop/mobile SVG files, screenshots, or short prompts (e.g. "create this section", "نفذ السيكشن دا") with full schema configuration, theme tokens, responsive layouts, and bilingual support.
+description: MANDATORY: Always load and follow this skill before writing any code whenever building, converting, or updating any storefront section, or when the user says "create this section", provides desktop/mobile SVG files, or shares a Figma design. Covers schema configuration, theme tokens, responsive layouts, and bilingual support.
 ---
 
 # GoSharry Section Builder Skill
