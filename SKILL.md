@@ -8,9 +8,9 @@ description: MANDATORY: Always load and follow this skill before writing any cod
 Follow this workflow whenever creating, converting, or refactoring a storefront section in a GoSharry / ThemeMarketplace theme.
 
 ## Step 0: Quick Update Check (Non-Blocking)
-- Before starting, compare the skill's local `VERSION` (and `.installed-commit`, if present) against the remote repo (`https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/VERSION` or `git ls-remote https://github.com/Muhammed-Elhanouney/skill-shary.git HEAD`).
+- Before starting, run `node .agent/skills/gosharry-section-builder/scripts/check-update.cjs --quiet` (or compare the skill's local `VERSION` against `https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/VERSION`). This prints a terminal warning box automatically if a newer version exists.
 - If the check fails (offline/sandboxed), skip silently and continue.
-- If a newer version or commit is available, display a prominent colored callout at the very top of your reply (using `> [!IMPORTANT]`) showing the current vs. latest version and the one-line update command (`irm https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/i.ps1 | iex` on Windows, or `curl -fsSL https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/i.sh | bash` on macOS/Linux), then continue with the user's task.
+- If a newer version or commit is available, display a prominent colored callout at the very top of your reply (using `> [!IMPORTANT]`) showing the current vs. latest version and the one-line update command (`npx -y github:Muhammed-Elhanouney/skill-shary`), then continue with the user's task.
 
 ## Step 1: Visual & Context Inspection (Before Writing Code)
 1. **Resolve Visual Reference Source (Graceful Fallback when Figma MCP or `active-designe/` is unavailable):**
