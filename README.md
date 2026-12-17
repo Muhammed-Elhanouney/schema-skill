@@ -59,22 +59,42 @@ Run inside any theme project root — **no manual cloning needed**:
 
 ## 🛠️ Usage in Antigravity IDE
 
-Prompt the agent to build **one section at a time** using either **Figma MCP** or the **`active-designe/` SVG Fallback**:
+Build **one section at a time** using either **Figma MCP** or **Desktop & Mobile SVGs**. In both cases, you only need a short prompt — the skill triggers automatically and runs the full build + review workflow.
+
+---
 
 ### 🎨 Option 1: Figma + Figma MCP Available
-```text
-باستخدام مهارة gosharry-section-builder، نفّذ سيكشن <section-slug> فقط من Figma (عبر Figma MCP) مع مراجعة حالات الـ Prototype، وبناء السيكشن بنفس بنية القالب وتوكنز الألوان، واختبار ومراجعة بيانات وحقول السكيما ({% schema %})، ومراجعة النتيجة على http://localhost:3060 (Desktop و Mobile، عربي RTL وإنجليزي LTR).
-```
 
-### 🖼️ Option 2: `active-designe/` SVG Fallback (When Figma Tokens Run Out / MCP Unavailable)
-Place `<section-slug>-desktop.svg` and `<section-slug>-mobile.svg` inside `active-designe/` and run:
+1. **Connect Figma MCP** in your IDE.
+2. **Copy the Figma frame/node link** for the target section and paste it into the chat.
+3. **Send a short prompt:**
+   ```text
+   نفذ السيكشن دا
+   ```
+   *(or in English: `create this section`)*
+4. **What the skill does automatically:**
+   - Reads the Figma node structure, responsive variants, and **Prototype states** (`Hover`, `Active`, `Click`, `Transitions`).
+   - Reads the active theme identity from `theme.json` and CSS tokens from `theme-tokens.css`.
+   - Generates `sections/<slug>.liquid`, self-contained `{% schema %}` with standardized Arabic/English labels, `theme.json` discovery entry, and `locales/ar.json` + `locales/en.json` keys.
+   - Verifies the result on `http://localhost:3060` (Desktop & Mobile, `ar` RTL & `en` LTR) and audits all schema fields and console output.
 
-```text
-باستخدام مهارة gosharry-section-builder، نفّذ سيكشن <section-slug> فقط بالاعتماد على ملفات الـ SVG في active-designe/<section-slug>-desktop.svg و active-designe/<section-slug>-mobile.svg (بدون استخدام Figma MCP). راجع ملفات الـ SVG بدقة كمرجع بصري للتصميم والتخطيط والمسافات والخطوط، وابنِ السيكشن بنفس الكونسبت ومعايير القالب، ثم راجع النتيجة على http://localhost:3060 وراجع واختبر بيانات وحقول السكيما ({% schema %}) بنفس الطريقة تماماً.
-```
+---
+
+### 🖼️ Option 2: Desktop & Mobile SVGs (Without Figma MCP)
+
+1. **Export 2 SVGs** for the section from your design tool: **Desktop** and **Mobile**.
+2. **Provide the SVGs** in either way:
+   - **Attach both SVG files directly** in the chat, **or**
+   - Place them in `active-designe/` (e.g., `active-designe/<slug>-desktop.svg` and `active-designe/<slug>-mobile.svg` — automatically ignored by Git).
+3. **Send the same short prompt:**
+   ```text
+   نفذ السيكشن دا
+   ```
+   *(or in English: `create this section`)*
+4. **What the skill does automatically:**
+   - Inspects both SVGs thoroughly as **visual layout references only** (never embeds full-section SVGs as `<img>` or raw SVG blobs).
+   - Applies the exact same architecture (`theme.json` dynamic naming, `theme-tokens.css`, `use_custom_colors`, Grid/Slider, `{% schema %}`, `ar`/`en` locales, and `keepsuit/liquid` rules).
+   - Verifies the rendered UI on `http://localhost:3060` (Desktop & Mobile, RTL/LTR) and audits all `{% schema %}` fields, `defaults`, `visible_if` rules, and standardized Arabic labels identically to Option 1.
 
 > [!IMPORTANT]
-> **SVG Fallback Parity:** Even when working solely from `active-designe/` SVGs without Figma MCP, the agent must:
-> 1. **Inspect the SVGs thoroughly** as visual layout references only (never embed full-section SVGs as `<img>` or raw SVG blobs).
-> 2. **Build with the exact same architecture** (`theme-tokens.css`, `use_custom_colors`, Grid/Slider, bilingual `ar`/`en` locales, dynamic `theme.json` naming, and `keepsuit/liquid` rules).
-> 3. **Review & verify** the rendered UI on `http://localhost:3060` (desktop/mobile, RTL/LTR) and **audit all `{% schema %}` fields, `defaults`, `visible_if` rules, and standardized Arabic labels** identically to the Figma MCP flow.
+> **Consistent Quality Gate:** Both Option 1 and Option 2 pass through the same mandatory review & verification checklist before completion — zero console errors, full RTL/LTR parity, and complete schema validation.

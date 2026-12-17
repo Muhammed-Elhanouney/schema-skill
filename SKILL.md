@@ -1,6 +1,6 @@
 ---
 name: gosharry-section-builder
-description: Build, convert, or update GoSharry / ThemeMarketplace Liquid storefront sections from designs, screenshots, or prompts with full schema configuration, theme tokens, responsive layouts, and bilingual support.
+description: Build, convert, or update GoSharry / ThemeMarketplace Liquid storefront sections from Figma, desktop/mobile SVG files, screenshots, or short prompts (e.g. "create this section", "نفذ السيكشن دا") with full schema configuration, theme tokens, responsive layouts, and bilingual support.
 ---
 
 # GoSharry Section Builder Skill
@@ -16,7 +16,7 @@ Follow this workflow whenever creating, converting, or refactoring a storefront 
 1. **Resolve Visual Reference Source (Graceful Fallback when Figma MCP or `active-designe/` is unavailable):**
    - Check available visual sources in priority order without blocking execution if any source is missing:
      1. **Figma MCP:** If Figma MCP is connected and a frame/node is provided, inspect its node structure, responsive variants, spacing, and interactive prototype states (`Hover`, `Active`, `Click`, `Transitions`).
-     2. **`active-designe/` SVG references:** Look for `active-designe/<slug>-desktop.svg` and `active-designe/<slug>-mobile.svg` (or matching section SVGs in `active-designe/`) to verify desktop vs. mobile layout, column stacking, spacing, typography hierarchy, and RTL/LTR behavior. If the `active-designe/` directory does not exist yet or has no files for `<slug>`, do not block or fail—continue to the fallback source.
+     2. **Desktop & Mobile SVGs (Attached or `active-designe/`):** Inspect any desktop & mobile SVG files provided directly in the prompt/attachments, or look for `active-designe/<slug>-desktop.svg` and `active-designe/<slug>-mobile.svg` (or matching section SVGs in `active-designe/`) to verify desktop vs. mobile layout, column stacking, spacing, typography hierarchy, and RTL/LTR behavior. If no SVG files exist, continue to the fallback source without blocking.
      3. **Fallback / Manual Context:** When neither Figma MCP nor matching `active-designe/*.svg` files are available, build from any attached screenshots/images, explicit layout/spacing/RTL instructions in the user prompt, or existing reference sections in the theme, and note clearly which visual details can be refined once Figma or SVG assets are added.
    - Treat `active-designe/` SVGs strictly as **visual layout references only** — never embed full-page/section reference SVGs as `<img>` tags or raw SVG blobs in production markup (extract only small decorative icons/badges if appropriate).
 2. **Inspect Theme Foundation & Platform Blueprint:**
@@ -66,6 +66,8 @@ Before generating code, outline:
   - Never set `"default"` on `image` fields, and never store `0` or `""` as empty `product` / `category` picker values (use `null` for single, `[]` for multiple).
   - Every non-`header` setting `id` must appear in `defaults`.
 
-## Step 5: Verify in Local Preview & Test Schema Fields
-- Verify the section renders cleanly at `http://localhost:3060` across desktop and mobile viewports, in both `ar` (RTL) and `en` (LTR), with zero console errors.
-- Test all schema settings (`use_custom_colors` `false`/`true`, `visible_if` conditions, `select` options, `number`/`range` bounds, and `defaults` parity).
+## Step 5: Mandatory Review & Verification Gate
+Even when triggered by a short prompt (e.g., `"نفذ السيكشن دا"` or `"create this section"`), **never skip** this final audit:
+1. **Local Preview & Visual Parity (`http://localhost:3060`):** Verify the rendered section across Desktop and Mobile viewports, in both `ar` (RTL) and `en` (LTR), matching the reference design/SVGs with zero console or runtime errors.
+2. **Schema & Labels Audit:** Confirm valid `{% schema %}` JSON, `theme.json.sections[]` discovery entry, dynamic theme naming from `theme.json` (no hardcoded theme names), `defaults` parity for every non-`header` setting `id`, `use_custom_colors` first in Colors, valid single-expression `visible_if` rules, `select` options, `number`/`range` bounds, and standardized Arabic labels/hints from `references/labels-glossary.md`.
+3. **Liquid Engine & Locales Audit:** Confirm `keepsuit/liquid` compliance (no `{% section %}`, `{% include %}`, `| raw`, `| default: true`, or parentheses in `{% if %}`), `section.id` scoping, and matching keys in both `locales/ar.json` and `locales/en.json`.
