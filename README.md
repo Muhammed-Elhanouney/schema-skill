@@ -5,7 +5,7 @@
 **Centralized AI Skill for building, converting, and updating GoSharry / ThemeMarketplace Liquid sections**  
 from **Figma MCP**, `active-designe/` SVG references (`*-desktop.svg` & `*-mobile.svg`), screenshots, or prompts.
 
-[![Version](https://img.shields.io/badge/version-1.1.0-6366f1?style=for-the-badge)](./VERSION)
+[![Version](https://img.shields.io/badge/version-1.5.0-6366f1?style=for-the-badge)](./VERSION)
 [![Platform](https://img.shields.io/badge/GoSharry-ThemeMarketplace-0ea5e9?style=for-the-badge)](./references/platform-blueprint.md)
 [![Engine](https://img.shields.io/badge/Liquid-keepsuit%2Fliquid-10b981?style=for-the-badge)](./references/platform-blueprint.md)
 [![Labels](https://img.shields.io/badge/Labels-Standardized%20AR-f59e0b?style=for-the-badge)](./references/labels-glossary.md)
@@ -21,6 +21,9 @@ from **Figma MCP**, `active-designe/` SVG references (`*-desktop.svg` & `*-mobil
 skill-shary/
 ├── SKILL.md                          # 5-step section build workflow + auto-update check
 ├── VERSION                           # Current skill version (used for update notifications)
+├── package.json                      # NPX CLI metadata & bin entrypoint
+├── bin/
+│   └── cli.cjs                       # Zero-prompt NPX installer & update checker
 ├── i.sh                              # Short install/update entrypoint (macOS / Linux)
 ├── i.ps1                             # Short install/update entrypoint (Windows PowerShell)
 ├── references/
@@ -28,6 +31,7 @@ skill-shary/
 │   ├── schema-template.json          # Standard section schema (colors, Grid/Slider, spacing)
 │   └── labels-glossary.md            # Standardized Arabic field labels & dynamic theme naming
 ├── scripts/
+│   ├── check-update.cjs              # Terminal update warning script (non-blocking)
 │   ├── install.sh                    # Full installer (macOS / Linux)
 │   └── install.ps1                   # Full installer (Windows PowerShell)
 ├── .gitignore
