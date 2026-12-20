@@ -5,7 +5,7 @@
 **Centralized AI Skill for building, converting, and updating GoSharry / ThemeMarketplace Liquid sections**  
 from **Figma MCP**, `active-designe/` SVG references (`*-desktop.svg` & `*-mobile.svg`), screenshots, or prompts.
 
-[![Version](https://img.shields.io/badge/version-1.1.0-6366f1?style=for-the-badge)](./VERSION)
+[![Version](https://img.shields.io/badge/version-1.5.0-6366f1?style=for-the-badge)](./VERSION)
 [![Platform](https://img.shields.io/badge/GoSharry-ThemeMarketplace-0ea5e9?style=for-the-badge)](./references/platform-blueprint.md)
 [![Engine](https://img.shields.io/badge/Liquid-keepsuit%2Fliquid-10b981?style=for-the-badge)](./references/platform-blueprint.md)
 [![Labels](https://img.shields.io/badge/Labels-Standardized%20AR-f59e0b?style=for-the-badge)](./references/labels-glossary.md)
@@ -21,6 +21,9 @@ from **Figma MCP**, `active-designe/` SVG references (`*-desktop.svg` & `*-mobil
 skill-shary/
 ├── SKILL.md                          # 5-step section build workflow + auto-update check
 ├── VERSION                           # Current skill version (used for update notifications)
+├── package.json                      # NPX CLI metadata & bin entrypoint
+├── bin/
+│   └── cli.cjs                       # Zero-prompt NPX installer & update checker
 ├── i.sh                              # Short install/update entrypoint (macOS / Linux)
 ├── i.ps1                             # Short install/update entrypoint (Windows PowerShell)
 ├── references/
@@ -28,6 +31,7 @@ skill-shary/
 │   ├── schema-template.json          # Standard section schema (colors, Grid/Slider, spacing)
 │   └── labels-glossary.md            # Standardized Arabic field labels & dynamic theme naming
 ├── scripts/
+│   ├── check-update.cjs              # Terminal update warning script (non-blocking)
 │   ├── install.sh                    # Full installer (macOS / Linux)
 │   └── install.ps1                   # Full installer (Windows PowerShell)
 ├── .gitignore
@@ -40,19 +44,22 @@ skill-shary/
 
 Run inside any theme project root — **zero prompts, no manual cloning**:
 
-| Platform | Command |
+| Method | Command |
 | :--- | :--- |
+| 🚀 **NPX (All Platforms — Recommended)** | `npx -y github:Muhammed-Elhanouney/skill-shary` |
 | 🪟 **Windows (PowerShell)** | `irm https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/i.ps1 \| iex` |
 | 🍎 **macOS / Linux** | `curl -fsSL https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/i.sh \| bash` |
 
 > [!NOTE]
 > **What the installer does automatically (without asking any questions):**
-> 1. Installs/updates the skill into `.agent/skills/gosharry-section-builder` and saves `.installed-commit`.
+> 1. Installs/updates the skill into `.agent/skills/gosharry-section-builder` (or `~/.agents/skills/gosharry-section-builder` with `-g`).
 > 2. Creates the `active-designe/` folder (with `.gitkeep`) for storing heavy Desktop/Mobile `.svg` design files.
 > 3. Adds `active-designe/*.svg` and `active-designe/**/*.svg` to `.gitignore` so heavy SVG files are never pushed to Git.
 
 > [!TIP]
-> **Automatic Update Notifications:** Whenever a newer version or commit is pushed to `VERSION` / `main`, the skill checks quietly at the start of a session and notifies users with the one-line update command.
+> **Automatic Terminal Update Warning:**
+> - Check manually anytime: `npx -y github:Muhammed-Elhanouney/skill-shary check` (or `node .agent/skills/gosharry-section-builder/scripts/check-update.cjs`).
+> - Optional: add `"predev": "node .agent/skills/gosharry-section-builder/scripts/check-update.cjs --quiet || true"` to your theme's `package.json` `scripts` to show a terminal warning automatically whenever a new skill version is released.
 
 ---
 
