@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const { checkForUpdate, compareSemver, fetchRemoteVersion, printUpdateWarning } = require("../scripts/check-update.cjs");
+const { patchPreviewServer } = require("../scripts/enable-random-port.cjs");
 
 const SKILL_NAME = "gosharry-section-builder";
 const PKG_ROOT = path.resolve(__dirname, "..");
@@ -94,6 +95,7 @@ async function installSkill({ globalInstall = false } = {}) {
 
   if (!globalInstall) {
     ensureActiveDesigneAndGitignore(cwd);
+    patchPreviewServer(cwd);
   }
 
   const statusTag = isUpdate ? "UPDATED" : "INSTALLED";
