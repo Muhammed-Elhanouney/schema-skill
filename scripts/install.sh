@@ -76,6 +76,10 @@ if [[ "$TARGET_DIR" != /* && "$TARGET_DIR" != ~* ]]; then
       printf "%s\n" "$pattern" >> ".gitignore"
     fi
   done
+
+  if command -v node >/dev/null 2>&1 && [ -f "$TARGET_DIR/scripts/enable-random-port.cjs" ]; then
+    node "$TARGET_DIR/scripts/enable-random-port.cjs"
+  fi
 fi
 
 STATUS_TAG="INSTALLED"

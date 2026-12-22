@@ -35,12 +35,17 @@
       "id": "section_bg_type",
       "label": "Section Background Type",
       "label_ar": "نوع خلفية القسم",
-      "default": "color",
+      "default": "none",
       "options": [
         {
+          "value": "none",
+          "label": "Default / Transparent",
+          "label_ar": "الافتراضي (شفاف)"
+        },
+        {
           "value": "color",
-          "label": "Color",
-          "label_ar": "لون"
+          "label": "Solid Color",
+          "label_ar": "لون موحد"
         },
         {
           "value": "image",
@@ -70,10 +75,10 @@
       "visible_if": "{{ section.settings.section_bg_type == 'image' }}"
     },
     {
-      "type": "url",
+      "type": "text",
       "id": "section_bg_video",
-      "label": "Section Background Video URL",
-      "label_ar": "رابط فيديو خلفية القسم",
+      "label": "Section Background Video URL (MP4/WebM)",
+      "label_ar": "رابط فيديو خلفية القسم (MP4/WebM)",
       "default": "",
       "visible_if": "{{ section.settings.section_bg_type == 'video' }}"
     },
@@ -349,7 +354,7 @@
   ],
   "defaults": {
     "use_custom_colors": false,
-    "section_bg_type": "color",
+    "section_bg_type": "none",
     "section_bg": "#FFF9DD",
     "section_bg_image": null,
     "section_bg_video": "",

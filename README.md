@@ -32,6 +32,7 @@ skill-shary/
 │   └── labels-glossary.md            # Standardized Arabic field labels & dynamic theme naming
 ├── scripts/
 │   ├── check-update.cjs              # Terminal update warning script (non-blocking)
+│   ├── enable-random-port.cjs        # Auto random free-port fallback for preview/server.js
 │   ├── install.sh                    # Full installer (macOS / Linux)
 │   └── install.ps1                   # Full installer (Windows PowerShell)
 ├── .gitignore
@@ -55,6 +56,7 @@ Run inside any theme project root — **zero prompts, no manual cloning**:
 > 1. Installs/updates the skill into `.agent/skills/gosharry-section-builder` (or `~/.agents/skills/gosharry-section-builder` with `-g`).
 > 2. Creates the `active-designe/` folder (with `.gitkeep`) for storing heavy Desktop/Mobile `.svg` design files.
 > 3. Adds `active-designe/*.svg` and `active-designe/**/*.svg` to `.gitignore` so heavy SVG files are never pushed to Git.
+> 4. Automatically enables random free-port fallback in `preview/server.js` (if present) so multiple theme preview servers never collide on port `3060`.
 
 > [!TIP]
 > **Automatic Terminal Update Warning:**
@@ -81,7 +83,7 @@ Build **one section at a time** using either **Figma MCP** or **Desktop & Mobile
    - Reads the Figma node structure, responsive variants, and **Prototype states** (`Hover`, `Active`, `Click`, `Transitions`).
    - Reads the active theme identity from `theme.json` and CSS tokens from `theme-tokens.css`.
    - Generates `sections/<XX>-<section-name>.liquid`, self-contained `{% schema %}` with standardized Arabic/English labels, and `locales/ar.json` + `locales/en.json` keys (without modifying `theme.json`).
-   - Verifies the result on `http://localhost:3060` (Desktop & Mobile, `ar` RTL & `en` LTR) and audits all schema fields and console output.
+   - Verifies the result on `http://localhost:3060` (or the active random free port) across Desktop & Mobile, `ar` RTL & `en` LTR, and audits all schema fields and console output.
 
 ---
 
@@ -98,7 +100,7 @@ Build **one section at a time** using either **Figma MCP** or **Desktop & Mobile
 4. **What the skill does automatically:**
    - Inspects both SVGs thoroughly as **visual layout references only** (never embeds full-section SVGs as `<img>` or raw SVG blobs).
    - Applies the exact same architecture (`theme.json` dynamic naming, `theme-tokens.css`, `use_custom_colors`, Grid/Slider, `{% schema %}`, `ar`/`en` locales, and `keepsuit/liquid` rules).
-   - Verifies the rendered UI on `http://localhost:3060` (Desktop & Mobile, RTL/LTR) and audits all `{% schema %}` fields, `defaults`, `visible_if` rules, and standardized Arabic labels identically to Option 1.
+   - Verifies the rendered UI on `http://localhost:3060` (or the active random free port) across Desktop & Mobile, RTL/LTR, and audits all `{% schema %}` fields, `defaults`, `visible_if` rules, and standardized Arabic labels identically to Option 1.
 
 > [!IMPORTANT]
 > **Consistent Quality Gate:** Both Option 1 and Option 2 pass through the same mandatory review & verification checklist before completion — zero console errors, full RTL/LTR parity, and complete schema validation.

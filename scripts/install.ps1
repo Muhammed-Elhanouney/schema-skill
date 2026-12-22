@@ -77,6 +77,11 @@ try {
                 $GitignoreContent += "`n$pattern"
             }
         }
+
+        $RandomPortScript = Join-Path $TargetDir "scripts/enable-random-port.cjs"
+        if ((Get-Command node -ErrorAction SilentlyContinue) -and (Test-Path $RandomPortScript)) {
+            & node $RandomPortScript
+        }
     }
 
     if ($IsUpdate) {
