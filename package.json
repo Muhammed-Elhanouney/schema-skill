@@ -1,9 +1,9 @@
 {
-  "name": "gosharry-section-builder",
+  "name": "schema-section-builder",
   "version": "1.5.0",
   "description": "Centralized AI Skill for building, converting, and updating GoSharry / ThemeMarketplace Liquid sections",
   "bin": {
-    "gosharry-section-builder": "./bin/cli.cjs",
+    "schema-section-builder": "./bin/cli.cjs",
     "skill-shary": "./bin/cli.cjs"
   },
   "files": [

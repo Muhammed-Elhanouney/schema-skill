@@ -7,7 +7,7 @@ const os = require("os");
 const { checkForUpdate, compareSemver, fetchRemoteVersion, printUpdateWarning } = require("../scripts/check-update.cjs");
 const { patchPreviewServer } = require("../scripts/enable-random-port.cjs");
 
-const SKILL_NAME = "gosharry-section-builder";
+const SKILL_NAME = "schema-section-builder";
 const PKG_ROOT = path.resolve(__dirname, "..");
 
 const C = {
@@ -127,6 +127,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(`  [gosharry-section-builder] Error: ${err.message}`);
+  console.error(`  [schema-section-builder] Error: ${err.message}`);
   process.exit(1);
 });
