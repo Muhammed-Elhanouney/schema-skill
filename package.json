@@ -4,7 +4,7 @@
   "description": "Centralized AI Skill for building, converting, and updating GoSharry / ThemeMarketplace Liquid sections",
   "bin": {
     "schema-section-builder": "./bin/cli.cjs",
-    "skill-shary": "./bin/cli.cjs"
+    "schema-skill": "./bin/cli.cjs"
   },
   "files": [
     "SKILL.md",
@@ -23,7 +23,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Muhammed-Elhanouney/skill-shary.git"
+    "url": "https://github.com/Muhammed-Elhanouney/schema-skill.git"
   },
   "engines": {
     "node": ">=18.0.0"

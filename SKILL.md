@@ -8,9 +8,9 @@ description: MANDATORY: Always load and follow this skill before writing any cod
 Follow this workflow whenever creating, converting, or refactoring a storefront section in a GoSharry / ThemeMarketplace theme.
 
 ## Step 0: Quick Update Check (Non-Blocking)
-- Before starting, run `node .agent/skills/schema-section-builder/scripts/check-update.cjs --quiet` (or compare the skill's local `VERSION` against `https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/VERSION`). This prints a terminal warning box automatically if a newer version exists.
+- Before starting, run `node .agent/skills/schema-section-builder/scripts/check-update.cjs --quiet` (or compare the skill's local `VERSION` against `https://raw.githubusercontent.com/Muhammed-Elhanouney/schema-skill/main/VERSION`). This prints a terminal warning box automatically if a newer version exists.
 - If the check fails (offline/sandboxed), skip silently and continue.
-- If a newer version or commit is available, display a prominent colored callout at the very top of your reply (using `> [!IMPORTANT]`) showing the current vs. latest version and the one-line update command (`npx -y github:Muhammed-Elhanouney/skill-shary`), then continue with the user's task.
+- If a newer version or commit is available, display a prominent colored callout at the very top of your reply (using `> [!IMPORTANT]`) showing the current vs. latest version and the one-line update command (`npx -y github:Muhammed-Elhanouney/schema-skill`), then continue with the user's task.
 
 
 ## Step 1: Visual & Context Inspection (Before Writing Code)
