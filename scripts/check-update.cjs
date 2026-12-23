@@ -8,9 +8,9 @@ const https = require("https");
 
 const DEFAULT_REMOTE_VERSION_URL =
   process.env.GOSHARRY_SKILL_VERSION_URL ||
-  "https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/VERSION";
+  "https://raw.githubusercontent.com/Muhammed-Elhanouney/schema-skill/main/VERSION";
 
-const UPDATE_CMD = "npx -y github:Muhammed-Elhanouney/skill-shary";
+const UPDATE_CMD = "npx -y github:Muhammed-Elhanouney/schema-skill";
 
 const C = {
   reset: "\x1b[0m",

@@ -1,6 +1,6 @@
 param(
     [string]$TargetDir = ".agent/skills/schema-section-builder",
-    [string]$RepoUrl = $(if ($env:GOSHARRY_SKILL_REPO) { $env:GOSHARRY_SKILL_REPO } else { "https://github.com/Muhammed-Elhanouney/skill-shary.git" })
+    [string]$RepoUrl = $(if ($env:GOSHARRY_SKILL_REPO) { $env:GOSHARRY_SKILL_REPO } else { "https://github.com/Muhammed-Elhanouney/schema-skill.git" })
 )
 
 $ErrorActionPreference = "Stop"

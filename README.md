@@ -18,7 +18,7 @@ from **Figma MCP**, `active-designe/` SVG references (`*-desktop.svg` & `*-mobil
 ## 📦 What's Inside
 
 ```text
-skill-shary/
+schema-skill/
 ├── SKILL.md                          # 5-step section build workflow + auto-update check
 ├── VERSION                           # Current skill version (used for update notifications)
 ├── package.json                      # NPX CLI metadata & bin entrypoint
@@ -47,9 +47,9 @@ Run inside any theme project root — **zero prompts, no manual cloning**:
 
 | Method | Command |
 | :--- | :--- |
-| 🚀 **NPX (All Platforms — Recommended)** | `npx -y github:Muhammed-Elhanouney/skill-shary` |
-| 🪟 **Windows (PowerShell)** | `irm https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/i.ps1 \| iex` |
-| 🍎 **macOS / Linux** | `curl -fsSL https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/i.sh \| bash` |
+| 🚀 **NPX (All Platforms — Recommended)** | `npx -y github:Muhammed-Elhanouney/schema-skill` |
+| 🪟 **Windows (PowerShell)** | `irm https://raw.githubusercontent.com/Muhammed-Elhanouney/schema-skill/main/i.ps1 \| iex` |
+| 🍎 **macOS / Linux** | `curl -fsSL https://raw.githubusercontent.com/Muhammed-Elhanouney/schema-skill/main/i.sh \| bash` |
 
 > [!NOTE]
 > **What the installer does automatically (without asking any questions):**
@@ -60,7 +60,7 @@ Run inside any theme project root — **zero prompts, no manual cloning**:
 
 > [!TIP]
 > **Automatic Terminal Update Warning:**
-> - Check manually anytime: `npx -y github:Muhammed-Elhanouney/skill-shary check` (or `node .agent/skills/schema-section-builder/scripts/check-update.cjs`).
+> - Check manually anytime: `npx -y github:Muhammed-Elhanouney/schema-skill check` (or `node .agent/skills/schema-section-builder/scripts/check-update.cjs`).
 > - Optional: add `"predev": "node .agent/skills/schema-section-builder/scripts/check-update.cjs --quiet || true"` to your theme's `package.json` `scripts` to show a terminal warning automatically whenever a new skill version is released.
 
 ---

@@ -25,9 +25,9 @@ function printHelp() {
   ${C.magenta}${C.bold}${SKILL_NAME}${C.reset} — Zero-prompt AI Skill installer
 
   ${C.bold}Usage:${C.reset}
-    npx -y github:Muhammed-Elhanouney/skill-shary            Install/update in current project (.agent/skills/${SKILL_NAME})
-    npx -y github:Muhammed-Elhanouney/skill-shary -g         Install/update globally (~/.agents/skills/${SKILL_NAME})
-    npx -y github:Muhammed-Elhanouney/skill-shary check      Check if a newer skill version is available
+    npx -y github:Muhammed-Elhanouney/schema-skill            Install/update in current project (.agent/skills/${SKILL_NAME})
+    npx -y github:Muhammed-Elhanouney/schema-skill -g         Install/update globally (~/.agents/skills/${SKILL_NAME})
+    npx -y github:Muhammed-Elhanouney/schema-skill check      Check if a newer skill version is available
 `);
 }
 

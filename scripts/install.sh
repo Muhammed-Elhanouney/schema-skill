@@ -6,7 +6,7 @@ set -euo pipefail
 #   ./install.sh                                          # installs to .agent/skills/schema-section-builder
 #   ./install.sh ~/.agents/skills/schema-section-builder  # installs globally
 
-REPO_URL="${GOSHARRY_SKILL_REPO:-https://github.com/Muhammed-Elhanouney/skill-shary.git}"
+REPO_URL="${GOSHARRY_SKILL_REPO:-https://github.com/Muhammed-Elhanouney/schema-skill.git}"
 TARGET_DIR="${1:-.agent/skills/schema-section-builder}"
 TMP_DIR="$(mktemp -d)"
 
