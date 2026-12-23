@@ -12,6 +12,7 @@ Follow this workflow whenever creating, converting, or refactoring a storefront 
 - If the check fails (offline/sandboxed), skip silently and continue.
 - If a newer version or commit is available, display a prominent colored callout at the very top of your reply (using `> [!IMPORTANT]`) showing the current vs. latest version and the one-line update command (`npx -y github:Muhammed-Elhanouney/skill-shary`), then continue with the user's task.
 
+
 ## Step 1: Visual & Context Inspection (Before Writing Code)
 1. **Resolve Visual Reference Source (Graceful Fallback when Figma MCP or `active-designe/` is unavailable):**
    - Check available visual sources in priority order without blocking execution if any source is missing:
