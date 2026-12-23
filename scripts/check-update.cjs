@@ -44,8 +44,8 @@ function compareSemver(a, b) {
  */
 function findInstalledVersionFile(cwd = process.cwd()) {
   const candidates = [
-    path.join(cwd, ".agent", "skills", "gosharry-section-builder", "VERSION"),
-    path.join(os.homedir(), ".agents", "skills", "gosharry-section-builder", "VERSION"),
+    path.join(cwd, ".agent", "skills", "schema-section-builder", "VERSION"),
+    path.join(os.homedir(), ".agents", "skills", "schema-section-builder", "VERSION"),
     path.resolve(__dirname, "..", "VERSION"),
   ];
   for (const candidate of candidates) {
@@ -91,7 +91,7 @@ function printUpdateWarning(localVersion, remoteVersion) {
   const line = "─".repeat(62);
   console.warn("");
   console.warn(`  ${C.brightYellow}${C.bold}╭${line}╮${C.reset}`);
-  console.warn(`  ${C.brightYellow}${C.bold}│ ⚠  [gosharry-section-builder] Update Available!${" ".repeat(14)}│${C.reset}`);
+  console.warn(`  ${C.brightYellow}${C.bold}│ ⚠  [schema-section-builder] Update Available!${" ".repeat(16)}│${C.reset}`);
   console.warn(`  ${C.brightYellow}${C.bold}├${line}┤${C.reset}`);
   console.warn(
     `  ${C.yellow}│${C.reset}  Installed: ${C.gray}v${localVersion}${C.reset}   →   Latest: ${C.green}${C.bold}v${remoteVersion}${C.reset}`
@@ -109,7 +109,7 @@ async function checkForUpdate({ cwd = process.cwd(), quiet = false } = {}) {
   const versionFile = findInstalledVersionFile(cwd);
   if (!versionFile) {
     if (!quiet) {
-      console.log(`  ${C.gray}[gosharry-section-builder] Skill is not installed in this project yet.${C.reset}`);
+      console.log(`  ${C.gray}[schema-section-builder] Skill is not installed in this project yet.${C.reset}`);
     }
     return { installed: false, updateAvailable: false };
   }
@@ -119,7 +119,7 @@ async function checkForUpdate({ cwd = process.cwd(), quiet = false } = {}) {
 
   if (!remoteVersion) {
     if (!quiet) {
-      console.log(`  ${C.gray}[gosharry-section-builder] v${localVersion} (offline / skipped remote check)${C.reset}`);
+      console.log(`  ${C.gray}[schema-section-builder] v${localVersion} (offline / skipped remote check)${C.reset}`);
     }
     return { installed: true, localVersion, remoteVersion: null, updateAvailable: false };
   }
@@ -128,7 +128,7 @@ async function checkForUpdate({ cwd = process.cwd(), quiet = false } = {}) {
   if (updateAvailable) {
     printUpdateWarning(localVersion, remoteVersion);
   } else if (!quiet) {
-    console.log(`  ${C.green}[gosharry-section-builder] Up to date (v${localVersion})${C.reset}`);
+    console.log(`  ${C.green}[schema-section-builder] Up to date (v${localVersion})${C.reset}`);
   }
 
   return { installed: true, localVersion, remoteVersion, updateAvailable };

@@ -1,16 +1,17 @@
 ---
-name: gosharry-section-builder
+name: schema-section-builder
 description: MANDATORY: Always load and follow this skill before writing any code whenever building, converting, or updating any storefront section, or when the user says "create this section", provides desktop/mobile SVG files, or shares a Figma design. Covers schema configuration, theme tokens, responsive layouts, and bilingual support.
 ---
 
-# GoSharry Section Builder Skill
+# Schema Section Builder Skill
 
 Follow this workflow whenever creating, converting, or refactoring a storefront section in a GoSharry / ThemeMarketplace theme.
 
 ## Step 0: Quick Update Check (Non-Blocking)
-- Before starting, run `node .agent/skills/gosharry-section-builder/scripts/check-update.cjs --quiet` (or compare the skill's local `VERSION` against `https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/VERSION`). This prints a terminal warning box automatically if a newer version exists.
+- Before starting, run `node .agent/skills/schema-section-builder/scripts/check-update.cjs --quiet` (or compare the skill's local `VERSION` against `https://raw.githubusercontent.com/Muhammed-Elhanouney/skill-shary/main/VERSION`). This prints a terminal warning box automatically if a newer version exists.
 - If the check fails (offline/sandboxed), skip silently and continue.
 - If a newer version or commit is available, display a prominent colored callout at the very top of your reply (using `> [!IMPORTANT]`) showing the current vs. latest version and the one-line update command (`npx -y github:Muhammed-Elhanouney/skill-shary`), then continue with the user's task.
+
 
 ## Step 1: Visual & Context Inspection (Before Writing Code)
 1. **Resolve Visual Reference Source (Graceful Fallback when Figma MCP or `active-designe/` is unavailable):**

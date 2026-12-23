@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎨 gosharry-section-builder
+# 🎨 schema-section-builder
 
 **Centralized AI Skill for building, converting, and updating GoSharry / ThemeMarketplace Liquid sections**  
 from **Figma MCP**, `active-designe/` SVG references (`*-desktop.svg` & `*-mobile.svg`), screenshots, or prompts.
@@ -53,15 +53,15 @@ Run inside any theme project root — **zero prompts, no manual cloning**:
 
 > [!NOTE]
 > **What the installer does automatically (without asking any questions):**
-> 1. Installs/updates the skill into `.agent/skills/gosharry-section-builder` (or `~/.agents/skills/gosharry-section-builder` with `-g`).
+> 1. Installs/updates the skill into `.agent/skills/schema-section-builder` (or `~/.agents/skills/schema-section-builder` with `-g`).
 > 2. Creates the `active-designe/` folder (with `.gitkeep`) for storing heavy Desktop/Mobile `.svg` design files.
 > 3. Adds `active-designe/*.svg` and `active-designe/**/*.svg` to `.gitignore` so heavy SVG files are never pushed to Git.
 > 4. Automatically enables random free-port fallback in `preview/server.js` (if present) so multiple theme preview servers never collide on port `3060`.
 
 > [!TIP]
 > **Automatic Terminal Update Warning:**
-> - Check manually anytime: `npx -y github:Muhammed-Elhanouney/skill-shary check` (or `node .agent/skills/gosharry-section-builder/scripts/check-update.cjs`).
-> - Optional: add `"predev": "node .agent/skills/gosharry-section-builder/scripts/check-update.cjs --quiet || true"` to your theme's `package.json` `scripts` to show a terminal warning automatically whenever a new skill version is released.
+> - Check manually anytime: `npx -y github:Muhammed-Elhanouney/skill-shary check` (or `node .agent/skills/schema-section-builder/scripts/check-update.cjs`).
+> - Optional: add `"predev": "node .agent/skills/schema-section-builder/scripts/check-update.cjs --quiet || true"` to your theme's `package.json` `scripts` to show a terminal warning automatically whenever a new skill version is released.
 
 ---
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Install or update gosharry-section-builder into any project or global skills directory
+# Install or update schema-section-builder into any project or global skills directory
 # Usage:
-#   ./install.sh                                          # installs to .agent/skills/gosharry-section-builder
-#   ./install.sh ~/.agents/skills/gosharry-section-builder  # installs globally
+#   ./install.sh                                          # installs to .agent/skills/schema-section-builder
+#   ./install.sh ~/.agents/skills/schema-section-builder  # installs globally
 
 REPO_URL="${GOSHARRY_SKILL_REPO:-https://github.com/Muhammed-Elhanouney/skill-shary.git}"
-TARGET_DIR="${1:-.agent/skills/gosharry-section-builder}"
+TARGET_DIR="${1:-.agent/skills/schema-section-builder}"
 TMP_DIR="$(mktemp -d)"
 
 if [ -t 1 ]; then
@@ -36,9 +36,9 @@ if [ -d "$TARGET_DIR" ]; then
 fi
 
 if [ "$IS_UPDATE" -eq 1 ]; then
-  printf "\n  ${MAGENTA}[gosharry-section-builder]${RESET} ${YELLOW}Checking for updates...${RESET}\n"
+  printf "\n  ${MAGENTA}[schema-section-builder]${RESET} ${YELLOW}Checking for updates...${RESET}\n"
 else
-  printf "\n  ${MAGENTA}[gosharry-section-builder]${RESET} ${CYAN}Installing skill...${RESET}\n"
+  printf "\n  ${MAGENTA}[schema-section-builder]${RESET} ${CYAN}Installing skill...${RESET}\n"
 fi
 printf "  ${YELLOW}-> Fetching latest version from GitHub...${RESET}\n"
 git clone --depth 1 --quiet "$REPO_URL" "$TMP_DIR"

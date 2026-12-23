@@ -1,5 +1,5 @@
 param(
-    [string]$TargetDir = ".agent/skills/gosharry-section-builder",
+    [string]$TargetDir = ".agent/skills/schema-section-builder",
     [string]$RepoUrl = $(if ($env:GOSHARRY_SKILL_REPO) { $env:GOSHARRY_SKILL_REPO } else { "https://github.com/Muhammed-Elhanouney/skill-shary.git" })
 )
 
@@ -12,7 +12,7 @@ try {
     $OldVersion = if ($IsUpdate -and (Test-Path $OldVersionFile)) { (Get-Content -Path $OldVersionFile -Raw).Trim() } else { "" }
 
     Write-Host ""
-    Write-Host "  [gosharry-section-builder]" -ForegroundColor Magenta -NoNewline
+    Write-Host "  [schema-section-builder]" -ForegroundColor Magenta -NoNewline
     if ($IsUpdate) {
         Write-Host " Checking for updates..." -ForegroundColor Yellow
     } else {
